@@ -1,0 +1,109 @@
+{
+ "model": "claude_haiku_5_5_A",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; run 2026-11-09",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.5,
+   "lo80": 72.7,
+   "hi80": 74.3
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.55,
+   "lo80": 72.6,
+   "hi80": 74.5
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.6,
+   "lo80": 72.5,
+   "hi80": 74.7
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.65,
+   "lo80": 72.4,
+   "hi80": 74.9
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.7,
+   "lo80": 72.35,
+   "hi80": 75.05
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.75,
+   "lo80": 72.3,
+   "hi80": 75.2
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.8,
+   "lo80": 72.25,
+   "hi80": 75.35
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.85,
+   "lo80": 72.2,
+   "hi80": 75.5
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.9,
+   "lo80": 72.15,
+   "hi80": 75.65
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 73.95,
+   "lo80": 72.1,
+   "hi80": 75.8
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 74.0,
+   "lo80": 72.05,
+   "hi80": 75.95
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 74.05,
+   "lo80": 72.0,
+   "hi80": 76.1
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 74.1,
+   "lo80": 71.95,
+   "hi80": 76.25
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 74.15,
+   "lo80": 71.9,
+   "hi80": 76.4
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 74.2,
+   "lo80": 71.85,
+   "hi80": 76.55
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 74.25,
+   "lo80": 71.8,
+   "hi80": 76.7
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 74.3,
+   "lo80": 71.8,
+   "hi80": 76.8
+  }
+ ],
+ "method": "I anchored on the last observed value (73.47, week ending 2026-06-28) and used a small positive drift of about +0.05 per week, a damped version of the longer-run uptrend (roughly +0.2 per week over the past year) that reflects the flattening and slight pullback seen since May. Interval width grows with horizon, based on typical recent weekly moves of about 0.3 to 0.5 with a random-walk approximation over 17 weeks plus extra allowance for drift uncertainty, giving an 80% band of about +/-0.8 at the first step widening to about +/-2.5 at the last."
+}

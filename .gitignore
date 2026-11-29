@@ -1,0 +1,17 @@
+# Whitelist: publish only my own deliverables (not the course brief or other students' example papers)
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/README.md
+!/code/
+!/data/
+!/ai_forecasts/
+!/output/
+!/dashboard/
+!/FinalProject_Report_Ganapathy_Lakshmanaperumal.pdf
+!/FinalProject_Report_Ganapathy_Lakshmanaperumal.docx
+!/FinalProject_Slides_Ganapathy_Lakshmanaperumal.pptx
+!/CRISP-DM_Tracker_FinalProject_Ganapathy_Lakshmanaperumal.xlsx
+output/backtest_cache.rds
+__pycache__/

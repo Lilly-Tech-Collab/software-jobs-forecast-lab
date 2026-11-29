@@ -1,0 +1,109 @@
+{
+ "model": "claude_opus_5_5_B",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; run 2026-11-09",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.3,
+   "lo80": 72.2,
+   "hi80": 74.4
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.2,
+   "lo80": 71.7,
+   "hi80": 74.7
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.2,
+   "lo80": 71.4,
+   "hi80": 75.0
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.3,
+   "lo80": 71.2,
+   "hi80": 75.4
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.3,
+   "lo80": 70.9,
+   "hi80": 75.7
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.2,
+   "lo80": 70.6,
+   "hi80": 75.9
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.1,
+   "lo80": 70.3,
+   "hi80": 76.1
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.1,
+   "lo80": 70.1,
+   "hi80": 76.3
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.0,
+   "lo80": 69.8,
+   "hi80": 76.4
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 72.8,
+   "lo80": 69.4,
+   "hi80": 76.4
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 72.9,
+   "lo80": 69.3,
+   "hi80": 76.7
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 72.9,
+   "lo80": 69.1,
+   "hi80": 76.9
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 72.8,
+   "lo80": 68.8,
+   "hi80": 77.0
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 72.8,
+   "lo80": 68.6,
+   "hi80": 77.2
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 72.9,
+   "lo80": 68.5,
+   "hi80": 77.4
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 73.0,
+   "lo80": 68.4,
+   "hi80": 77.7
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 73.1,
+   "lo80": 68.3,
+   "hi80": 77.9
+  }
+ ],
+ "method": "Treated the series as a near-random-walk with damped trend: the 2025-26 recovery (64 to ~74.5) has stalled since May, so I anchored on the recent level (~73.3) with essentially zero drift, adding a mild late-summer/early-September dip seen in 2024 and 2025. Intervals widen roughly with sqrt(horizon) from weekly volatility (~0.6-0.7 points), plus extra width for trend-regime uncertainty (AI-driven demand vs. continued tech hiring softness)."
+}

@@ -1,0 +1,104 @@
+Panel: 351 weeks x 47 sectors | train 334 weeks | test 17 weeks
+Software index: Feb-2020 = 100, peak 233 on 2022-03-06 , trough 61.7 on 2025-05-18 , last train 73.47 , last test 80.53 
+
+Stationarity (training sample):
+  ADF log level p = 0.684 | ADF diff(log) p = 0.047 | KPSS diff(log) p = 0.057
+  -> log level is I(1); models work on log levels (ETS/ARIMA) or weekly log changes (FAVAR/ML).
+
+Fitting models on the training window...
+FAVAR: PCA on 47 sector log-changes; variance share of PC1-6: 65.6, 5.6, 2.7, 2.1, 1.9, 1.8 %; VAR lag order (AIC): 4 
+ARIMA order: 1,2,1 | ETS: ETS(A,Ad,N) 
+
+==== Hold-out accuracy, 17 weeks (2026-07-05 .. 2026-10-25), sorted by RMSE ====
+                                  model  RMSE   MAE  MAPE  MASE   Bias Err_h17 Coverage80                     Family DM_p_vs_naive Skill_vs_naive
+                                  ARIMA 1.103 0.810 1.070 0.589  0.373  -1.863    100.000      Classical time series         0.051         66.854
+          Qwen 3.5 4B (local) - context 1.277 1.064 1.406 0.775  0.823  -0.327    100.000             Local open LLM         0.061         61.612
+                                    ETS 1.474 1.151 1.497 0.838 -0.190  -3.685    100.000      Classical time series         0.041         55.697
+                ARIMAX (rates + Nasdaq) 1.729 1.347 1.738 0.980 -0.858  -4.430    100.000 Dynamic regression (macro)         0.026         48.047
+                     Classical ensemble 1.853 1.447 1.865 1.053 -1.079  -4.648    100.000      Classical time series         0.024         44.300
+                   STL + ETS (seasonal) 1.889 1.396 1.795 1.016 -1.115  -4.683    100.000      Classical time series         0.020         43.235
+          Hybrid: classical + Chronos-2 1.987 1.535 1.978 1.117 -1.198  -4.935    100.000                     Hybrid         0.022         40.273
+                          Random Forest 2.024 1.560 2.010 1.135 -1.261  -5.013         NA           Machine learning         0.024         39.164
+              Chronos-2 (TS foundation) 2.127 1.624 2.090 1.182 -1.318  -5.221    100.000        TS foundation model         0.020         36.082
+                 FAVAR (dynamic factor) 2.256 1.714 2.205 1.247 -1.411  -5.588    100.000             Dynamic factor         0.016         32.188
+                                Prophet 2.388 1.862 2.397 1.355 -1.850  -5.135    100.000      Classical time series         0.022         28.237
+ Chronos-2 + covariates (TS foundation) 2.500 1.927 2.480 1.403 -1.799  -5.686     88.235        TS foundation model         0.017         24.855
+             Claude Haiku 5.5 - numbers 2.857 2.277 2.934 1.657 -2.277  -6.227     41.176      Frontier LLM (Claude)         0.025         14.151
+           Chronos-Bolt (TS foundation) 3.028 2.324 2.989 1.691 -2.294  -6.674    100.000        TS foundation model         0.008          8.986
+            Claude Sonnet 5.5 - context 3.051 2.465 3.179 1.794 -2.465  -6.527     76.471      Frontier LLM (Claude)         0.027          8.304
+              Claude Opus 5.5 - numbers 3.124 2.517 3.245 1.832 -2.517  -6.707     70.588      Frontier LLM (Claude)         0.022          6.124
+          Qwen 3.5 4B (local) - numbers 3.160 2.574 3.323 1.873 -2.483  -6.317     70.588             Local open LLM         0.271          5.016
+                Claude LLM ensemble (6) 3.274 2.692 3.475 1.959 -2.692  -6.857     47.059      Frontier LLM (Claude)         0.135          1.605
+                    Naive (random walk) 3.327 2.707 3.492 1.970 -2.707  -7.057     94.118                  Benchmark            NA          0.000
+           Llama 3 8B (local) - context 3.363 3.026 3.928 2.203 -3.026  -6.287      0.000             Local open LLM         0.565         -1.076
+             Claude Haiku 5.5 - context 3.433 2.895 3.742 2.107 -2.895  -7.027     41.176      Frontier LLM (Claude)         1.000         -3.165
+            Claude Sonnet 5.5 - numbers 3.467 2.877 3.715 2.094 -2.877  -7.227     41.176      Frontier LLM (Claude)         0.998         -4.199
+              Claude Opus 5.5 - context 3.728 3.124 4.037 2.274 -3.124  -7.427     47.059      Frontier LLM (Claude)         0.990        -12.041
+                                XGBoost 3.873 2.775 3.560 2.019 -2.582  -8.457         NA           Machine learning         0.852        -16.397
+                             RW + drift 3.985 3.306 4.270 2.406 -3.306  -8.187     94.118                  Benchmark         0.979        -19.774
+                                  Theta 4.109 3.418 4.415 2.488 -3.418  -8.397     88.235      Classical time series         0.979        -23.481
+           Llama 3 8B (local) - numbers 6.987 6.927 9.095 5.041 -6.927  -7.967      0.000             Local open LLM         1.000       -109.983
+
+LLM sanity check: % of forecast points that exactly equal a value in the prompt, and average 80% interval width
+                         model copied_pct avg_pi_width
+  Llama 3 8B (local) - numbers      100.0          1.6
+ Qwen 3.5 4B (local) - numbers      100.0          7.7
+  Llama 3 8B (local) - context       47.1          0.4
+     Claude Opus 5.5 - numbers        5.9          6.2
+ Qwen 3.5 4B (local) - context        5.9          4.6
+    Claude Haiku 5.5 - context        0.0          5.4
+    Claude Haiku 5.5 - numbers        0.0          3.5
+     Claude Opus 5.5 - context        0.0          6.4
+   Claude Sonnet 5.5 - context        0.0          6.5
+   Claude Sonnet 5.5 - numbers        0.0          5.5
+
+Claude repeat-run check (3 independent runs per configuration, hold-out RMSE):
+                       model RMSE_run1 RMSE_run2 RMSE_run3 RMSE_mean RMSE_sd Bias_mean Coverage_mean RMSE_of_3run_avg
+  Claude Haiku 5.5 - numbers      2.86      2.91      2.74      2.84    0.09     -2.24         43.14             2.84
+   Claude Opus 5.5 - numbers      3.12      3.02      3.07      3.07    0.05     -2.47         58.82             3.07
+  Claude Haiku 5.5 - context      3.43      3.06      2.86      3.12    0.29     -2.57         76.47             3.11
+ Claude Sonnet 5.5 - numbers      3.47      3.76      3.38      3.54    0.20     -2.93         50.98             3.54
+ Claude Sonnet 5.5 - context      3.05      3.90      4.10      3.69    0.56     -3.07         52.94             3.68
+   Claude Opus 5.5 - context      3.73      3.83      3.98      3.85    0.13     -3.24         41.18             3.84
+All 18 Claude runs: RMSE 2.74-4.10 (median 3.25); 9 of 18 beat the naive RMSE of 3.33; mean 80% coverage 54%
+
+Rolling-origin backtest over 21 origins (horizon 17 weeks)...
+
+==== Rolling backtest accuracy (21 origins x 17 horizons = 357 forecasts per model) ====
+                                  model  RMSE   MAE  MAPE                     Family DM_p_vs_naive
+ Chronos-2 + covariates (TS foundation) 3.635 2.447 3.224        TS foundation model         0.136
+              Chronos-2 (TS foundation) 3.873 2.569 3.364        TS foundation model         0.148
+                          Random Forest 5.079 3.865 5.308           Machine learning         0.262
+                     Classical ensemble 5.227 2.985 3.825      Classical time series         0.210
+           Chronos-Bolt (TS foundation) 5.492 3.957 5.225        TS foundation model         0.248
+                 FAVAR (dynamic factor) 5.754 3.451 4.506             Dynamic factor         0.317
+                                Prophet 5.760 4.599 6.207      Classical time series         0.317
+                                XGBoost 5.851 4.556 6.285           Machine learning         0.351
+                ARIMAX (rates + Nasdaq) 6.249 3.861 4.998 Dynamic regression (macro)         0.347
+                                  ARIMA 6.441 3.807 4.994      Classical time series         0.417
+                    Naive (random walk) 6.929 3.697 4.505                  Benchmark            NA
+                             RW + drift 7.352 3.667 4.406                  Benchmark         0.823
+                                  Theta 8.565 4.433 5.346      Classical time series         0.906
+                                    ETS 8.914 4.269 5.501      Classical time series         0.716
+                   STL + ETS (seasonal) 9.739 5.286 6.456      Classical time series         0.891
+
+All-sector horse race (Naive, Drift, ETS, ARIMA, Theta) on the 17-week hold-out...
+Wins by model across 47 sectors:
+               model wins
+                 ETS   21
+               ARIMA   13
+               Theta    6
+          RW + drift    4
+ Naive (random walk)    3
+Median RMSE relative to naive:
+               model median_rel
+               ARIMA      0.815
+                 ETS      0.763
+ Naive (random walk)      1.000
+          RW + drift      0.975
+               Theta      0.989
+
+Forward forecast, Software Development (classical ensemble): last actual 80.5 (2026-10-25) -> 89.2 by 2027-04-25 (80% PI 69.7 - 114.3)
+Forward forecast, Software Development (Chronos-2, best backtest model): 89.5 by 2027-04-25 (80% PI 78.3 - 111.7)
+
+All outputs written to output/ (tables, figs/, dashboard_data.json, FinalProject_results.xlsx)

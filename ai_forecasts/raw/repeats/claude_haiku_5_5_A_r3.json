@@ -1,0 +1,109 @@
+{
+ "model": "claude_haiku_5_5_A_r3",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; repeat run, 2026-11-28",
+ "method": "Judgment-based: last value 73.47 plus a damped upward drift of ~0.06-0.08/week; half-widths from weekly volatility ~0.6 scaled with sqrt(horizon). Hand-derived; no model was fit.",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.55,
+   "lo80": 72.75,
+   "hi80": 74.35
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.62,
+   "lo80": 72.52,
+   "hi80": 74.72
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.7,
+   "lo80": 72.4,
+   "hi80": 75.0
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.77,
+   "lo80": 72.27,
+   "hi80": 75.27
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.84,
+   "lo80": 72.14,
+   "hi80": 75.54
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.9,
+   "lo80": 72.0,
+   "hi80": 75.8
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.96,
+   "lo80": 71.96,
+   "hi80": 75.96
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 74.02,
+   "lo80": 71.82,
+   "hi80": 76.22
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 74.07,
+   "lo80": 71.77,
+   "hi80": 76.37
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 74.12,
+   "lo80": 71.72,
+   "hi80": 76.52
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 74.17,
+   "lo80": 71.57,
+   "hi80": 76.77
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 74.22,
+   "lo80": 71.52,
+   "hi80": 76.92
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 74.27,
+   "lo80": 71.47,
+   "hi80": 77.07
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 74.31,
+   "lo80": 71.41,
+   "hi80": 77.21
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 74.35,
+   "lo80": 71.35,
+   "hi80": 77.35
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 74.39,
+   "lo80": 71.29,
+   "hi80": 77.49
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 74.43,
+   "lo80": 71.23,
+   "hi80": 77.63
+  }
+ ]
+}

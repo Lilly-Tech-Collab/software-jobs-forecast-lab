@@ -1,0 +1,11 @@
+"model","copied_pct","avg_pi_width"
+"Llama 3 8B (local) - numbers",100,1.61588235294118
+"Qwen 3.5 4B (local) - numbers",100,7.71176470588235
+"Llama 3 8B (local) - context",47.0588235294118,0.351764705882353
+"Claude Opus 5.5 - numbers",5.88235294117647,6.17647058823529
+"Qwen 3.5 4B (local) - context",5.88235294117647,4.6
+"Claude Haiku 5.5 - context",0,5.4
+"Claude Haiku 5.5 - numbers",0,3.45882352941177
+"Claude Opus 5.5 - context",0,6.38235294117647
+"Claude Sonnet 5.5 - context",0,6.52941176470588
+"Claude Sonnet 5.5 - numbers",0,5.48823529411765

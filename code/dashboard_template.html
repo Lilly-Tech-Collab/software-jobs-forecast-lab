@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Jobs Forecast Lab</title>
+<script>__PLOTLY__</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--muted:#5d6b7a;--line:#e3e7ec;--accent:#1f4e9c;--accent2:#d9480f;--good:#2b8a3e;--bad:#c92a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161d;--card:#1a212b;--ink:#e6ebf1;--muted:#9aa7b6;--line:#2b3542;--accent:#6ea0ff;--accent2:#ff8a50;--good:#51cf66;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#11161d;--card:#1a212b;--ink:#e6ebf1;--muted:#9aa7b6;--line:#2b3542;--accent:#6ea0ff;--accent2:#ff8a50;--good:#51cf66;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:22px 16px 8px;max-width:1200px;margin:0 auto}
+h1{margin:0;font-size:1.55rem}
+.sub{color:var(--muted);margin:4px 0 0}
+nav{max-width:1200px;margin:10px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font-size:1.5rem;font-weight:650}.kpi .l{color:var(--muted);font-size:.83rem}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+select,input[type=range]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:100%}
+label{color:var(--muted);font-size:.9rem}
+.plot{width:100%;height:440px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{cursor:pointer;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
+.scroll{overflow-x:auto;max-height:520px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem;cursor:pointer;user-select:none}
+.chip.on{color:#fff}
+.insight{border-left:4px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:6px;margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+footer{color:var(--muted);font-size:.8rem;max-width:1200px;margin:0 auto;padding:0 16px 30px}
+.themebtn{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <button class="themebtn" id="themeBtn" title="Toggle light/dark">◐</button>
+  <h1>Software Jobs Forecast Lab</h1>
+  <p class="sub">Indeed job postings, 47 U.S. occupational sectors, weekly 2020–2026. Classical, factor, machine-learning, foundation-model and LLM forecasters compared out of sample. <span id="gen"></span></p>
+</header>
+<nav id="tabs">
+  <button data-t="explore" class="on">1 · Explore sectors</button>
+  <button data-t="arena">2 · Model arena (Jul–Oct 2026)</button>
+  <button data-t="backtest">3 · Rolling backtest</button>
+  <button data-t="race">4 · 47-sector race</button>
+  <button data-t="about">About &amp; method</button>
+</nav>
+<main>
+<section id="explore" class="on">
+  <div class="card ctl">
+    <label>Sector <select id="secSel"></select></label>
+    <label>Compare with <select id="cmpSel"></select></label>
+    <label>Start <select id="startSel"><option value="2020-01-01">2020</option><option value="2022-01-01">2022</option><option value="2024-01-01" selected>2024</option><option value="2025-06-01">mid-2025</option></select></label>
+    <label>Forecast weeks <input type="range" id="fwdH" min="4" max="26" value="26"> <b id="fwdHv">26</b></label>
+  </div>
+  <div class="row" id="kpis"></div>
+  <div class="card"><div id="pExplore" class="plot"></div></div>
+  <div class="card"><div id="pRank" class="plot" style="height:760px"></div></div>
+</section>
+
+<section id="arena">
+  <div class="card">
+    <div class="ctl"><label>Evaluate horizons 1 … <input type="range" id="hSel" min="1" max="17" value="17"> <b id="hVal">17</b> weeks</label>
+      <label>Metric <select id="metSel"><option>RMSE</option><option>MAE</option><option>MAPE</option><option>Bias</option></select></label></div>
+    <p class="sub" style="margin:8px 0 6px">Click models to add or remove them from the chart. Colors mark the model family.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="insights"></div>
+  <div class="card"><div id="pArena" class="plot"></div></div>
+  <div class="card"><div id="pArenaBar" class="plot" style="height:560px"></div></div>
+  <div class="card scroll"><table id="tArena"></table></div>
+</section>
+
+<section id="backtest">
+  <div class="card"><p class="sub" style="margin:0">21 forecast origins every 8 weeks (Jan 2023 – Jan 2026), 17-week horizon, all targets before the hold-out window. LLMs are not in this test: they may have seen these years in training.</p></div>
+  <div class="card"><div id="pBt" class="plot"></div></div>
+  <div class="card scroll"><table id="tBt"></table></div>
+</section>
+
+<section id="race">
+  <div class="card"><p class="sub" style="margin:0">Five simple models run on every sector over the same 17-week hold-out. Each dot is one sector; values below 1 beat the random walk.</p></div>
+  <div class="card"><div id="pRace" class="plot" style="height:520px"></div></div>
+</section>
+
+<section id="about">
+  <div class="card" id="aboutTxt"></div>
+</section>
+</main>
+<footer>Data: Indeed Hiring Lab Job Postings Tracker (CC BY 4.0), index 1 Feb 2020 = 100. Built by Ganapathy Lakshmanaperumal for CSCI E-116 (Harvard Extension), with help from Claude Code. Not investment or career advice.</footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const FAM = {"Benchmark":"#868e96","Classical time series":"#1f4e9c","Dynamic factor":"#1098ad","Machine learning":"#2b8a3e",
+  "TS foundation model":"#e8590c","Frontier LLM (Claude)":"#7048e8","Local open LLM":"#d6336c","Hybrid":"#8c564b","Dynamic regression (macro)":"#a9a20b"};
+const fmt = (x,d=2)=> x==null||isNaN(x)?'–':Number(x).toFixed(d);
+const famOf = {}; D.metrics.forEach(m=>famOf[m.model]=m.Family);
+document.getElementById('gen').textContent = '· Data built ' + D.generated + '.';
+
+function layout(extra={}){ return Object.assign({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+  font:{color:css('--ink'),family:'system-ui, sans-serif'},margin:{l:55,r:20,t:40,b:50},
+  xaxis:{gridcolor:css('--line')},yaxis:{gridcolor:css('--line')},legend:{orientation:'h',y:-0.18},hovermode:'x unified'}, extra); }
+const cfg = {responsive:true,displaylogo:false};
+
+// theme toggle (per-viewer convenience only)
+try{ const t=localStorage.getItem('fp-theme'); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+document.getElementById('themeBtn').onclick=()=>{ const r=document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark?'light':'dark'; try{localStorage.setItem('fp-theme',r.dataset.theme);}catch(e){} renderAll(); };
+
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  try{ history.replaceState(null,'','#view='+b.dataset.t); }catch(e){}
+  renderAll(); });
+
+// ---------- 1. Explore
+const names = Object.keys(D.series).sort();
+const secSel = document.getElementById('secSel'), cmpSel = document.getElementById('cmpSel');
+names.forEach(n=>{ secSel.add(new Option(n,n)); });
+cmpSel.add(new Option('(none)',''));
+names.forEach(n=>cmpSel.add(new Option(n,n)));
+secSel.value = D.target; cmpSel.value = 'All Sectors (SA)';
+['secSel','cmpSel','startSel','fwdH'].forEach(id=>document.getElementById(id).oninput=renderExplore);
+
+function renderExplore(){
+  const s = secSel.value, c = cmpSel.value, st = document.getElementById('startSel').value, H = +document.getElementById('fwdH').value;
+  document.getElementById('fwdHv').textContent = H;
+  const idx = D.weeks.map((w,i)=>w>=st?i:-1).filter(i=>i>=0);
+  const tr = [];
+  const addHist=(n,col,w)=>tr.push({x:idx.map(i=>D.weeks[i]),y:idx.map(i=>D.series[n][i]),name:n,line:{color:col,width:w}});
+  const addFwd=(n,col)=>{ const f=D.forward.filter(r=>r.sector===n).slice(0,H);
+    tr.push({x:f.map(r=>r.week).concat(f.map(r=>r.week).reverse()),y:f.map(r=>r.hi80).concat(f.map(r=>r.lo80).reverse()),
+      fill:'toself',fillcolor:col+'33',line:{width:0},name:n+' 80% band',hoverinfo:'skip',showlegend:false});
+    tr.push({x:f.map(r=>r.week),y:f.map(r=>r.point),name:n+' forecast',line:{color:col,dash:'dash',width:2}}); };
+  addHist(s,'#1f4e9c',2.5); addFwd(s,'#1f4e9c');
+  if(s===D.target && D.forward_chronos2 && D.forward_chronos2.length){ const f=D.forward_chronos2.slice(0,H);
+    tr.push({x:f.map(r=>r.week),y:f.map(r=>r.point),name:'Chronos-2 forecast (best in backtest)',line:{color:'#e8590c',dash:'dot',width:2}}); }
+  if(c && c!==s){ addHist(c,'#2b8a3e',1.5); addFwd(c,'#2b8a3e'); }
+  Plotly.react('pExplore',tr,layout({title:{text:s+' – history and 26-week ensemble forecast (ETS + ARIMA + Theta)',font:{size:14}},
+    yaxis:{title:'Index (1 Feb 2020 = 100)',gridcolor:css('--line')},
+    shapes: st<='2022-11-30' ? [{type:'line',x0:'2022-11-30',x1:'2022-11-30',y0:0,y1:1,yref:'paper',line:{dash:'dot',color:css('--muted')}}] : []}),cfg);
+  const v=D.series[s], last=v[v.length-1], f=D.forward.filter(r=>r.sector===s)[H-1];
+  const yr = v[v.length-53], sec = D.sectors.find(r=>r.sector===s);
+  const k=[[fmt(last,1),'Latest index ('+D.weeks[D.weeks.length-1]+')'],
+    [(last-100>0?'+':'')+fmt(last-100,1)+'%','vs. Feb 2020 baseline'],
+    [(sec? (sec.since_chatgpt>0?'+':'')+fmt(sec.since_chatgpt,1)+'%':'–'),'Since ChatGPT launch (Nov 2022)'],
+    [((last/yr-1)*100>0?'+':'')+fmt((last/yr-1)*100,1)+'%','Year over year'],
+    [fmt(f.point,1)+' <span style="font-size:.8rem;color:var(--muted)">('+fmt(f.lo80,0)+'–'+fmt(f.hi80,0)+')</span>','Forecast '+f.week]];
+  document.getElementById('kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><div class="v">${a}</div><div class="l">${b}</div></div>`).join('');
+  const srt=[...D.sectors].sort((a,b)=>a.vs_feb2020-b.vs_feb2020);
+  Plotly.react('pRank',[{type:'bar',orientation:'h',y:srt.map(r=>r.sector),x:srt.map(r=>r.vs_feb2020),
+    marker:{color:srt.map(r=>r.sector===s?'#e8590c':(D.techs.includes(r.sector)?'#1f4e9c':'#adb5bd'))},hovertemplate:'%{y}: %{x:.1f}%<extra></extra>'}],
+    layout({title:{text:'Change vs. Feb 2020 by sector (blue = tech, orange = selected)',font:{size:14}},margin:{l:250,r:20,t:40,b:40},hovermode:'closest',
+      xaxis:{title:'%',gridcolor:css('--line')},yaxis:{automargin:true}}),cfg);
+}
+
+// ---------- 2. Arena
+const models = [...new Set(D.test.map(r=>r.model))];
+const defaultOn = new Set(['Naive (random walk)','ETS','Classical ensemble','FAVAR (dynamic factor)','Chronos-2 (TS foundation)','Claude Opus 5.5 - context','Claude LLM ensemble (6)']);
+const chips = document.getElementById('chips');
+const order = Object.keys(FAM);
+models.sort((a,b)=>order.indexOf(famOf[a])-order.indexOf(famOf[b])||a.localeCompare(b)).forEach(m=>{
+  const el=document.createElement('span'); el.className='chip'+(defaultOn.has(m)?' on':''); el.textContent=m; el.dataset.m=m;
+  const col=FAM[famOf[m]]||'#888'; el.style.borderColor=col; if(defaultOn.has(m)) el.style.background=col;
+  el.onclick=()=>{ el.classList.toggle('on'); el.style.background=el.classList.contains('on')?col:''; renderArena(); };
+  chips.appendChild(el); });
+document.getElementById('hSel').oninput=renderArena; document.getElementById('metSel').oninput=renderArena;
+
+const actualOf = {}; D.weeks.forEach((w,i)=>actualOf[w]=D.series[D.target][i]);
+function scores(h){
+  return models.map(m=>{ const r=D.test.filter(x=>x.model===m).slice(0,h);
+    const e=r.map(x=>x.point-actualOf[x.week]);
+    const cov=r.filter(x=>x.lo80!=null).length? 100*r.filter(x=>x.lo80!=null&&actualOf[x.week]>=x.lo80&&actualOf[x.week]<=x.hi80).length/r.length : null;
+    return {model:m,family:famOf[m],RMSE:Math.sqrt(e.reduce((a,b)=>a+b*b,0)/e.length),MAE:e.reduce((a,b)=>a+Math.abs(b),0)/e.length,
+      MAPE:100*r.reduce((a,x)=>a+Math.abs(x.point-actualOf[x.week])/actualOf[x.week],0)/r.length,Bias:e.reduce((a,b)=>a+b,0)/e.length,Cov:cov}; }); }
+let sortKey='RMSE', sortAsc=true;
+function renderArena(){
+  const h=+document.getElementById('hSel').value, met=document.getElementById('metSel').value; document.getElementById('hVal').textContent=h;
+  const on=[...document.querySelectorAll('.chip.on')].map(e=>e.dataset.m);
+  const wk=[...new Set(D.test.map(r=>r.week))].slice(0,h);
+  const hist=D.weeks.map((w,i)=>[w,D.series[D.target][i]]).filter(([w])=>w>='2025-10-01'&&w<=wk[wk.length-1]);
+  const tr=[{x:hist.map(a=>a[0]),y:hist.map(a=>a[1]),name:'Actual',line:{color:css('--ink'),width:3}}];
+  on.forEach(m=>{ const r=D.test.filter(x=>x.model===m).slice(0,h); tr.push({x:r.map(x=>x.week),y:r.map(x=>x.point),name:m,line:{color:FAM[famOf[m]],width:2,dash:famOf[m]==='Frontier LLM (Claude)'&&m.includes('numbers')?'dot':'solid'}}); });
+  Plotly.react('pArena',tr,layout({title:{text:'Software Development index: forecasts from 28 Jun 2026 vs. actual',font:{size:14}},
+    shapes:[{type:'line',x0:D.train_end,x1:D.train_end,y0:0,y1:1,yref:'paper',line:{dash:'dash',color:css('--muted')}}]}),cfg);
+  const sc=scores(h).sort((a,b)=>met==='Bias'?Math.abs(a.Bias)-Math.abs(b.Bias):a[met]-b[met]);
+  Plotly.react('pArenaBar',[{type:'bar',orientation:'h',y:sc.map(s=>s.model).reverse(),x:sc.map(s=>s[met]).reverse(),
+    marker:{color:sc.map(s=>FAM[s.family]).reverse()},hovertemplate:'%{y}: %{x:.2f}<extra></extra>'}],
+    layout({title:{text:met+' over horizons 1–'+h+' (sorted best → worst)',font:{size:14}},margin:{l:240,r:20,t:40,b:40},hovermode:'closest',yaxis:{automargin:true,ticksuffix:'  '}}),cfg);
+  const rows=[...sc].sort((a,b)=>(sortAsc?1:-1)*((a[sortKey]??1e9)>(b[sortKey]??1e9)?1:-1));
+  const cols=[['model','Model'],['family','Family'],['RMSE','RMSE'],['MAE','MAE'],['MAPE','MAPE %'],['Bias','Bias'],['Cov','80% PI coverage %']];
+  document.getElementById('tArena').innerHTML='<tr>'+cols.map(([k,l])=>`<th data-k="${k}">${l}${k===sortKey?(sortAsc?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+
+    rows.map(r=>'<tr>'+cols.map(([k])=>`<td>${k==='model'?`<span class="dot" style="background:${FAM[r.family]}"></span>`+r.model:(typeof r[k]==='number'?fmt(r[k],k==='Cov'?0:2):(r[k]??'–'))}</td>`).join('')+'</tr>').join('');
+  document.querySelectorAll('#tArena th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; sortAsc = sortKey===k?!sortAsc:true; sortKey=k; renderArena(); });
+  // auto-generated insights (computed from the data, not hand-written)
+  const best=sc[0], nv=sc.find(s=>s.model==='Naive (random walk)'), llm=sc.filter(s=>s.family==='Frontier LLM (Claude)'&&!s.model.includes('ensemble'));
+  const bestL=llm.reduce((a,b)=>a.RMSE<b.RMSE?a:b), chr=sc.find(s=>s.model==='Chronos-2 (TS foundation)');
+  const allBias=sc.filter(s=>s.Bias<0).length;
+  const lastA=actualOf[wk[wk.length-1]];
+  document.getElementById('insights').innerHTML=[
+    `Over horizons 1–${h}, the most accurate model by ${met} is <b>${best.model}</b> (${met} ${fmt(best[met])}), versus ${fmt(nv[met])} for the random walk.`,
+    `The best Claude configuration is <b>${bestL.model}</b> (RMSE ${fmt(bestL.RMSE)}); ${llm.filter(s=>s.RMSE<nv.RMSE).length} of ${llm.length} Claude configurations (first run) beat the random walk. Chronos-2 scores RMSE ${fmt(chr.RMSE)}.`,
+    `Re-running each Claude configuration three times (full 17 weeks) gives mean RMSEs from ${fmt(Math.min(...D.claude_repeats.map(r=>r.RMSE_mean)))} to ${fmt(Math.max(...D.claude_repeats.map(r=>r.RMSE_mean)))}; the run-to-run spread (sd up to ${fmt(Math.max(...D.claude_repeats.map(r=>r.RMSE_sd)))}) is as large as most gaps between configurations.`,
+    `${allBias} of ${sc.length} forecasters under-predicted on average: the index reached ${fmt(lastA,1)} by ${wk[wk.length-1]}, from 73.5 at the forecast origin.`
+  ].map(t=>`<div class="insight">${t}</div>`).join('');
+}
+
+// ---------- 3. Backtest
+function renderBt(){
+  const key=['Naive (random walk)','RW + drift','ETS','ARIMA','Theta','Prophet','FAVAR (dynamic factor)','Random Forest','XGBoost','Chronos-2 (TS foundation)','Chronos-2 + covariates (TS foundation)','Chronos-Bolt (TS foundation)','ARIMAX (rates + Nasdaq)','Classical ensemble'];
+  const tr=key.filter(m=>D.backtest_h.some(r=>r.model===m)).map(m=>{ const r=D.backtest_h.filter(x=>x.model===m);
+    return {x:r.map(x=>x.h),y:r.map(x=>x.RMSE),name:m,line:{color:FAM[D.backtest.find(b=>b.model===m).Family],width:m.includes('Chronos-2')||m.includes('ensemble')?3:1.5}}; });
+  Plotly.react('pBt',tr,layout({title:{text:'RMSE by forecast horizon (21 origins)',font:{size:14}},xaxis:{title:'Weeks ahead',gridcolor:css('--line')},yaxis:{title:'RMSE',gridcolor:css('--line')},hovermode:'closest'}),cfg);
+  document.getElementById('tBt').innerHTML='<tr><th>Model</th><th>Family</th><th>RMSE</th><th>MAE</th><th>MAPE %</th><th>p (better than naive, HAC)</th></tr>'+
+    D.backtest.map(r=>`<tr><td><span class="dot" style="background:${FAM[r.Family]}"></span>${r.model}</td><td>${r.Family}</td><td>${fmt(r.RMSE)}</td><td>${fmt(r.MAE)}</td><td>${fmt(r.MAPE)}</td><td>${fmt(r.DM_p_vs_naive,3)}</td></tr>`).join('');
+}
+
+// ---------- 4. Race
+function renderRace(){
+  const ms=[...new Set(D.race.map(r=>r.model))];
+  const tr=ms.map(m=>{ const r=D.race.filter(x=>x.model===m); return {type:'box',name:m,y:r.map(x=>x.rel),text:r.map(x=>x.sector),boxpoints:'all',jitter:0.5,pointpos:0,
+    marker:{size:5},hovertemplate:'%{text}: %{y:.2f}<extra>'+m+'</extra>'}; });
+  Plotly.react('pRace',tr,layout({title:{text:'Hold-out RMSE relative to random walk, 47 sectors',font:{size:14}},yaxis:{type:'log',title:'RMSE / naive RMSE',gridcolor:css('--line')},
+    showlegend:false,hovermode:'closest',shapes:[{type:'line',x0:0,x1:1,xref:'paper',y0:1,y1:1,line:{dash:'dash',color:css('--muted')}}]}),cfg);
+}
+
+document.getElementById('aboutTxt').innerHTML = `
+<h3>What this is</h3><p>An interactive companion to the final project <i>“Will the Code Recover? Forecasting U.S. Software-Development Job Postings”</i>. It asks whether AI forecasters — a time-series foundation model (Amazon Chronos) and large language models (Claude Opus, Sonnet and Haiku 5.5; Llama 3 and Qwen 3.5 run locally) — forecast tech hiring better than the classical methods taught in CSCI E-116.</p>
+<h3>Design of the test</h3><ul>
+<li><b>Data:</b> Indeed Hiring Lab job postings index for 47 occupational sectors, daily since 1 Feb 2020, averaged to ${D.weeks.length} complete weeks.</li>
+<li><b>Hold-out:</b> every model is fitted on data through <b>${D.train_end}</b> and forecasts 17 weeks (Jul–Oct 2026). This window is after the Claude models' training cutoff, so they cannot have memorized the answer.</li>
+<li><b>LLM protocol:</b> each Claude model ran as an isolated agent that could read only the prompt file — with no web, code or other files — once with anonymous numbers (“numbers”) and once with the series name and permission to use domain knowledge (“context”).</li>
+<li><b>Backtest:</b> classical, factor, ML and Chronos models are also scored at 21 earlier origins (2023–2026). Caveat: Chronos was pretrained in 2024–25, so unlike the hold-out its backtest score cannot be guaranteed free of pretraining overlap. The p-values use a Newey–West (HAC) variance because neighbouring origins overlap.</li>
+<li><b>Repeat runs:</b> each Claude configuration was run three times with fresh agents; the arena shows run 1 and the report lists all 18 runs.</li>
+<li><b>Models:</b> naive, drift, ETS, ARIMA, Theta, STL+ETS, Prophet, FAVAR dynamic factor model (PCA on 47 sectors + VAR), Random Forest, XGBoost, ARIMAX with the 10-year Treasury yield and Nasdaq (FRED), Chronos-2 with past covariates, ensembles.</li></ul>
+<h3>How to use</h3><p><b>Explore</b> any sector and its 26-week forecast. <b>Model arena</b>: toggle models and move the horizon slider; the metrics, ranking and insight text are recomputed in your browser. <b>Backtest</b> and <b>Race</b> show how robust the ranking is.</p>`;
+
+function renderAll(){ const t=document.querySelector('section.on').id;
+  if(t==='explore') renderExplore(); if(t==='arena') renderArena(); if(t==='backtest') renderBt(); if(t==='race') renderRace(); }
+const h0 = location.hash.replace('#view=','').replace('#',''); const b0 = document.querySelector(`#tabs button[data-t="${h0}"]`);
+if(b0) b0.click(); else renderAll();
+</script>
+</body>
+</html>

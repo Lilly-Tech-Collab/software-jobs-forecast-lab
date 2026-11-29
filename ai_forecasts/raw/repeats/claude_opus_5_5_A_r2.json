@@ -1,0 +1,109 @@
+{
+ "model": "claude_opus_5_5_A_r2",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; repeat run, 2026-11-28",
+ "method": "Near-random walk with a small, damped upward drift from the gentle 2026 rise, heavily discounted because the series flattened and dipped in June; 80% intervals widen roughly with sqrt(horizon) from a weekly change sd of about 0.75, slightly inflated.",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.45,
+   "lo80": 72.45,
+   "hi80": 74.45
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.5,
+   "lo80": 72.1,
+   "hi80": 74.9
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.55,
+   "lo80": 71.85,
+   "hi80": 75.25
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.6,
+   "lo80": 71.6,
+   "hi80": 75.6
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.65,
+   "lo80": 71.45,
+   "hi80": 75.85
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.7,
+   "lo80": 71.25,
+   "hi80": 76.15
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.7,
+   "lo80": 71.05,
+   "hi80": 76.35
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.75,
+   "lo80": 70.95,
+   "hi80": 76.55
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.8,
+   "lo80": 70.8,
+   "hi80": 76.8
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 73.8,
+   "lo80": 70.65,
+   "hi80": 76.95
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 73.85,
+   "lo80": 70.55,
+   "hi80": 77.15
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 73.85,
+   "lo80": 70.4,
+   "hi80": 77.3
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 73.9,
+   "lo80": 70.3,
+   "hi80": 77.5
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 73.9,
+   "lo80": 70.15,
+   "hi80": 77.65
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 73.95,
+   "lo80": 70.1,
+   "hi80": 77.8
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 73.95,
+   "lo80": 69.95,
+   "hi80": 77.95
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 74.0,
+   "lo80": 69.9,
+   "hi80": 78.1
+  }
+ ]
+}

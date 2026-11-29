@@ -1,0 +1,109 @@
+{
+ "model": "claude_sonnet_5_5_A_r3",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; repeat run, 2026-11-28",
+ "method": "Near-random-walk centred on the recent level (~73.4) with no drift; intervals from recent weekly volatility (~0.6) scaled by sqrt(horizon), slightly damped for mean reversion.",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.4,
+   "lo80": 72.6,
+   "hi80": 74.2
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.4,
+   "lo80": 72.3,
+   "hi80": 74.5
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.4,
+   "lo80": 72.1,
+   "hi80": 74.7
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.4,
+   "lo80": 71.9,
+   "hi80": 74.9
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.4,
+   "lo80": 71.7,
+   "hi80": 75.1
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.4,
+   "lo80": 71.5,
+   "hi80": 75.3
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.4,
+   "lo80": 71.3,
+   "hi80": 75.5
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.4,
+   "lo80": 71.2,
+   "hi80": 75.6
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.4,
+   "lo80": 71.0,
+   "hi80": 75.8
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 73.4,
+   "lo80": 70.9,
+   "hi80": 75.9
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 73.4,
+   "lo80": 70.8,
+   "hi80": 76.0
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 73.4,
+   "lo80": 70.6,
+   "hi80": 76.2
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 73.4,
+   "lo80": 70.5,
+   "hi80": 76.3
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 73.4,
+   "lo80": 70.4,
+   "hi80": 76.4
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 73.4,
+   "lo80": 70.3,
+   "hi80": 76.5
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 73.4,
+   "lo80": 70.2,
+   "hi80": 76.6
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 73.4,
+   "lo80": 70.1,
+   "hi80": 76.7
+  }
+ ]
+}

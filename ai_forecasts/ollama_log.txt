@@ -1,0 +1,7 @@
+Ollama...
+  llama3_8b_A attempt 1 failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=900)
+  llama3_8b_A: ok (199s)
+  llama3_8b_B: ok (527s)
+  qwen3_5_4b_A: ok (391s)
+  qwen3_5_4b_B: ok (346s)
+Collected 12 AI forecasters: chronos_2, chronos_bolt_base, claude_haiku_5_5_A, claude_haiku_5_5_B, claude_opus_5_5_A, claude_opus_5_5_B, claude_sonnet_5_5_A, claude_sonnet_5_5_B, llama3_8b_A, llama3_8b_B, qwen3_5_4b_A, qwen3_5_4b_B

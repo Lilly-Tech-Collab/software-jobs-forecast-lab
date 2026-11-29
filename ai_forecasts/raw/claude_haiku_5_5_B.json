@@ -1,0 +1,109 @@
+{
+ "model": "claude_haiku_5_5_B",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; run 2026-11-09",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.1,
+   "lo80": 71.7,
+   "hi80": 74.5
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.0,
+   "lo80": 71.5,
+   "hi80": 74.5
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.1,
+   "lo80": 71.4,
+   "hi80": 74.8
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.2,
+   "lo80": 71.3,
+   "hi80": 75.1
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.2,
+   "lo80": 71.2,
+   "hi80": 75.2
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.3,
+   "lo80": 71.1,
+   "hi80": 75.5
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.3,
+   "lo80": 70.9,
+   "hi80": 75.7
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.3,
+   "lo80": 70.8,
+   "hi80": 75.8
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.3,
+   "lo80": 70.6,
+   "hi80": 76.0
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 73.3,
+   "lo80": 70.4,
+   "hi80": 76.2
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 73.3,
+   "lo80": 70.3,
+   "hi80": 76.3
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 73.3,
+   "lo80": 70.1,
+   "hi80": 76.5
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 73.4,
+   "lo80": 70.0,
+   "hi80": 76.8
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 73.4,
+   "lo80": 69.9,
+   "hi80": 76.9
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 73.4,
+   "lo80": 69.7,
+   "hi80": 77.1
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 73.4,
+   "lo80": 69.5,
+   "hi80": 77.3
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 73.5,
+   "lo80": 69.5,
+   "hi80": 77.5
+  }
+ ],
+ "method": "I read the provided context file once and used only it plus general knowledge; no other sources were consulted. I anchored on the last four weeks (about 72.6 to 73.5, after a May peak near 74.5) and assumed a near-flat path with a slight upward drift, since the 2026 trend was rising but has recently plateaued. Band widths grow roughly linearly from about +/-1.4 in week one to about +/-4.0 at the 17-week horizon, reflecting recent weekly noise of about 0.5 to 1 point and the accumulation of uncertainty over time."
+}

@@ -1,0 +1,109 @@
+{
+ "model": "claude_sonnet_5_5_A",
+ "protocol": "Claude Code subagent, fresh context, single Read of the prompt file, no other tools; run 2026-11-09",
+ "forecasts": [
+  {
+   "week_ending": "2026-07-05",
+   "point": 73.3,
+   "lo80": 72.3,
+   "hi80": 74.3
+  },
+  {
+   "week_ending": "2026-07-12",
+   "point": 73.3,
+   "lo80": 71.9,
+   "hi80": 74.7
+  },
+  {
+   "week_ending": "2026-07-19",
+   "point": 73.3,
+   "lo80": 71.6,
+   "hi80": 75.0
+  },
+  {
+   "week_ending": "2026-07-26",
+   "point": 73.3,
+   "lo80": 71.4,
+   "hi80": 75.2
+  },
+  {
+   "week_ending": "2026-08-02",
+   "point": 73.3,
+   "lo80": 71.2,
+   "hi80": 75.4
+  },
+  {
+   "week_ending": "2026-08-09",
+   "point": 73.3,
+   "lo80": 70.9,
+   "hi80": 75.6
+  },
+  {
+   "week_ending": "2026-08-16",
+   "point": 73.3,
+   "lo80": 70.8,
+   "hi80": 75.8
+  },
+  {
+   "week_ending": "2026-08-23",
+   "point": 73.3,
+   "lo80": 70.6,
+   "hi80": 76.0
+  },
+  {
+   "week_ending": "2026-08-30",
+   "point": 73.3,
+   "lo80": 70.4,
+   "hi80": 76.2
+  },
+  {
+   "week_ending": "2026-09-06",
+   "point": 73.3,
+   "lo80": 70.3,
+   "hi80": 76.3
+  },
+  {
+   "week_ending": "2026-09-13",
+   "point": 73.3,
+   "lo80": 70.1,
+   "hi80": 76.5
+  },
+  {
+   "week_ending": "2026-09-20",
+   "point": 73.3,
+   "lo80": 70.0,
+   "hi80": 76.6
+  },
+  {
+   "week_ending": "2026-09-27",
+   "point": 73.3,
+   "lo80": 69.8,
+   "hi80": 76.8
+  },
+  {
+   "week_ending": "2026-10-04",
+   "point": 73.3,
+   "lo80": 69.7,
+   "hi80": 76.9
+  },
+  {
+   "week_ending": "2026-10-11",
+   "point": 73.3,
+   "lo80": 69.6,
+   "hi80": 77.0
+  },
+  {
+   "week_ending": "2026-10-18",
+   "point": 73.3,
+   "lo80": 69.5,
+   "hi80": 77.1
+  },
+  {
+   "week_ending": "2026-10-25",
+   "point": 73.3,
+   "lo80": 69.3,
+   "hi80": 77.3
+  }
+ ],
+ "method": "The series has been range-bound at 62 to 75 for two years, and the recent uptrend flattened and slightly reversed since May 2026. I used a damped random-walk style forecast anchored on the recent level of about 73.3 (smoothing the last few weeks), with no drift. The 80% intervals widen with the square root of the horizon, using a weekly volatility of about 0.75."
+}
